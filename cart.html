@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Guys Moto Corp</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f4f4;
+    }
+    
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .cart-item {
+      background: white;
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 600px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .cart-item img {
+      width: 120px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .cart-details {
+      flex: 1;
+    }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: red;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+    <h1>🛒 Your Cart</h1>
+    <div id="cart-container"></div>
+    
+    <!-- Checkout Button -->
+    <div style="text-align:center; margin-top: 20px;">
+      <button id="checkout-btn" style="
+        background-color: #28a745;
+        color: white;
+        padding: 12px 24px;
+        font-size: 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        display: none;
+      ">Checkout</button>
+    </div>
+
+    <script>
+        const cartContainer = document.getElementById('cart-container');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+        function renderCart() {
+          cartContainer.innerHTML = "";
+      
+          if (cart.length === 0) {
+            cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+            checkoutBtn.style.display = 'none';  // Hide checkout if cart is empty
+            return;
+          }
+      
+          cart.forEach((bike, index) => {
+            const item = document.createElement('div');
+            item.className = 'cart-item';
+      
+            const imgSrc = bike.image || "https://via.placeholder.com/120x80?text=Bike";
+      
+            item.innerHTML = `
+              <img src="${imgSrc}" alt="${bike.model}" />
+              <div class="cart-details">
+                <h3>${bike.model}</h3>
+                <p><strong>Price:</strong> ${bike.price}</p>
+                <p><strong>Color:</strong> ${bike.color}</p>
+              </div>
+              <button class="delete-btn" onclick="removeItem(${index})">🗑️</button>
+            `;
+      
+            cartContainer.appendChild(item);
+          });
+      
+          checkoutBtn.textContent = `Checkout (${cart.length} Item${cart.length > 1 ? 's' : ''})`;
+          checkoutBtn.style.display = 'inline-block';
+        }
+      
+        function removeItem(index) {
+          cart.splice(index, 1);
+          localStorage.setItem('cart', JSON.stringify(cart));
+          renderCart();
+        }
+      
+        checkoutBtn.addEventListener('click', () => {
+        window.location.href = "customerdetails.html";
+        });
+      
+        renderCart();
+      </script>
+
+</body>
+</html>

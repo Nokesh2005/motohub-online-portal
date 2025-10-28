@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Bikes - Guys Moto Corp</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      width: 100%;
+      background-color: #111;
+      color: #fff;
+      padding: 30px;
+      text-align: center;
+    }
+
+    nav {
+      padding: 20px;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+
+    main {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      background-color: #f0f0f0;
+    }
+
+    .bike-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 280px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .bike-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .bike-info {
+      padding: 20px;
+    }
+
+    .bike-info h3 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .bike-info button {
+      background-color: #28a745; /* green */
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      font-size: 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      margin-top: 10px;
+    }
+
+    .bike-info button:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .bike-info p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    footer {
+      width: 100%;
+      background-color: #111;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🏍️Guys Moto Corp🏍️</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a> |
+    <a href="cart.html">Cart</a>
+  </nav>
+
+  <main>
+    <div class="bike-card">
+      <img src="https://images.91wheels.com/assets/b_images/gallery/yamaha/r15-v4/yamaha-r15-v4-0-1731054067.jpg" alt="Bike 1">
+      <div class="bike-info">
+        <h3>Yamaha R15 V4</h3>
+        <p>Price: ₹1,80,000</p>
+        <p>Color: Racing Blue</p>
+        <button onclick="addToCart('Yamaha R15 V4', '₹1,80,000', 'Racing Blue', 'https://images.91wheels.com/assets/b_images/gallery/yamaha/r15-v4/yamaha-r15-v4-0-1731054067.jpg')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bike-card">
+      <img src="https://imgd.aeplcdn.com/1280x720/n/bw/models/colors/royal-enfield-select-model-halcyon-black-1668164951863.png?q=100" alt="Bike 2">
+      <div class="bike-info">
+        <h3>Royal Enfield Classic 350</h3>
+        <p>Price: ₹1,95,000</p>
+        <p>Color: Red </p>
+        <button onclick="addToCart('Royal Enfield Classic 350', '₹1,95,000', 'Red', 'https://imgd.aeplcdn.com/1280x720/n/bw/models/colors/royal-enfield-select-model-halcyon-black-1668164951863.png?q=100')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bike-card">
+      <img src="https://imgd.aeplcdn.com/1280x720/n/4ee3teb_1778345.jpg?q=100" alt="Bike 3">
+      <div class="bike-info">
+        <h3>KTM Duke 200</h3>
+        <p>Price: ₹1,89,000</p>
+        <p>Color: Orange</p>
+        <button onclick="addToCart('KTM Duke 200', '₹1,89,000', 'Orange', 'https://imgd.aeplcdn.com/1280x720/n/4ee3teb_1778345.jpg?q=100')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bike-card">
+      <img src="https://htrzmodz.com/cdn/shop/collections/continental_gt_600x600_crop_center.png?v=1666638535" alt="Bike 4">
+      <div class="bike-info">
+        <h3>Royal Enfield Continental GT 650</h3>
+        <p>Price: ₹3,22,670</p>
+        <p>Color: Red</p>
+        <button onclick="addToCart('Royal Enfield Continental GT 650', '₹3,22,670', 'Red', 'https://htrzmodz.com/cdn/shop/collections/continental_gt_600x600_crop_center.png?v=1666638535')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bike-card">
+      <img src="https://cdn.bikedekho.com/processedimages/bajaj/bajaj-pulsar-200-ns/640X309/bajaj-pulsar-200-ns67f9010c94569.jpg?imwidth=480&impolicy=resize" alt="Bike 5">
+      <div class="bike-info">
+        <h3>Bajaj Pulsar NS200</h3>
+        <p>Price: ₹1,12,000</p>
+        <p>Color: Black </p>
+        <button onclick="addToCart('Bajaj Pulsar NS200', '₹1,12,000', 'Black', 'https://cdn.bikedekho.com/processedimages/bajaj/bajaj-pulsar-200-ns/640X309/bajaj-pulsar-200-ns67f9010c94569.jpg?imwidth=480&impolicy=resize')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="bike-card">
+      <img src="https://imgd.aeplcdn.com/664x374/n/bw/models/colors/yamaha-select-model-metallic-black-2023-1680847548270.png?q=80" alt="Bike 6">
+      <div class="bike-info">
+        <h3>Yamaha MT 15</h3>
+        <p>Price: ₹1,46,000</p>
+        <p>Color: Black </p>
+        <button onclick="addToCart('Yamaha MT 15', '₹1,46,000', 'Black', 'https://imgd.aeplcdn.com/664x374/n/bw/models/colors/yamaha-select-model-metallic-black-2023-1680847548270.png?q=80')">Add to Cart</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function addToCart(model, price, color, image) {
+      const bike = { model, price, color, image };
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(bike);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      
+      // Show popup instead of redirecting
+      alert(`${model} has been added to your cart!`);
+    }
+  </script>
+  
+
+  <footer>
+    &copy; 2025 Guys Moto Corp. All rights reserved.
+  </footer>
+
+</body>
+</html>
